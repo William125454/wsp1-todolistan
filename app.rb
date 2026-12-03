@@ -1,8 +1,10 @@
 require 'debug'
+require 'erb'
 require "awesome_print"
 
 class App < Sinatra::Base
     register Sinatra::Reloader
+    helpers ERB::Util
 
     def db
       return @db if @db
@@ -13,8 +15,21 @@ class App < Sinatra::Base
       return @db
     end
 
-    get '/' do        
-        erb(:'todos/index')
+    get '/' do
+      redirect '/todos'
+    end
+
+    get '/todos' do
+      @todos = db.execute('SELECT * FROM todos')
+      ap @todos
+      erb(:'todos/index')
+    end
+
+    get '/todos/:id' do
+      @todo = db.get_first_row('SELECT * FROM todos WHERE id = ?', [params[:id]])
+      halt 404, 'Uppgiften finns inte.' unless @todo
+
+      erb(:'todos/show')
     end
 
 end

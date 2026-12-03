@@ -1,1 +1,10 @@
-<img src="/img/glhf.png">
+<h1>Todo-lista</h1>
+
+<ul>
+  <% @todos.each do |todo| %>
+    <li>
+      <a href="/todos/<%= todo['id'] %>"><%= h(todo['name']) %></a>
+      <%= h(todo['description']) %>
+    </li>
+  <% end %>
+</ul>
