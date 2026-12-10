@@ -24,12 +24,28 @@ class App < Sinatra::Base
       ap @todos
       erb(:'todos/index')
     end
+    get '/todos/new' do
+      erb(:'todos/new')
+    end
 
-    get '/todos/:id' do
+    post '/todos' do
+      name = params["name"]
+      description = params["description"]
+
+      db.execute(
+        'insert INTO todos (name, description) VALUES (?, ?)',
+        [name, description]
+      )
+
+      redirect '/todos'
+    end
+    
+      get '/todos/:id' do
       @todo = db.get_first_row('SELECT * FROM todos WHERE id = ?', [params[:id]])
       halt 404, 'Uppgiften finns inte.' unless @todo
-
       erb(:'todos/show')
     end
+
+    
 
 end
