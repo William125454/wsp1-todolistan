@@ -39,6 +39,10 @@ class App < Sinatra::Base
 
       redirect '/todos'
     end
+    post '/todos/:id/delete' do |id|
+      db.execute('DELETE FROM todos WHERE id = ?', [id])
+      redirect '/todos'
+    end
     
       get '/todos/:id' do
       @todo = db.get_first_row('SELECT * FROM todos WHERE id = ?', [params[:id]])
