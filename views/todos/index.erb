@@ -9,6 +9,9 @@
       <form action="/todos/<%= todo['id'] %>/delete" method="post">
         <button type="submit">Ta bort</button>
       </form>
+      <form action="/todos/<%= todo['id'] %>/edit" method="get">
+          <button type="submit">Ändra</button>
+      </form>
     </li>
   <% end %>
 </ul>

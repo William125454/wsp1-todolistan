@@ -1,0 +1,13 @@
+<h1>Ändra uppgift</h1>
+
+<form action="/todos/<%= @todo['id'] %>/update" method="post">
+  <p>
+    <label for="name">Titel</label>
+    <input id="name" name="name" type="text" value="<%= h(@todo['name']) %>" required>
+  </p>
+
+  <p>
+    label for ="desciprtion"....
+
+  <button type="submit">Spaa</button>
+</form>
